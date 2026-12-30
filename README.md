@@ -6,7 +6,7 @@ I'm a telecom fiber optic technician (splicer) in Canada <img src="https://githu
 
 🔷 **DigiDollar Oracle Operator** - I run Oracle Slot 17 (digibyte-maxi) for DigiByte's DigiDollar stablecoin system. I build and maintain the monitoring tools, hardening guides, and deployment scripts that keep my oracle node running 24/7 on a hardened Linux VPS. DigiDollar activated on mainnet on 2026-07-17 at block 23,869,440, and my Oracle Slot 17 is now a live signing oracle in the 7-of-35 MuSig2 quorum. I run two systemd-managed daemons (both on v9.26.7), and `oracle.dgbmaxi.com` is baked into DigiByte Core's mainnet chain parameters as a seed node (v9.26.2+). Along the way I've contributed to launch-strategy and oracle-roster discussions with the core developers.
 
-⛏️ **Crypto Mining Infrastructure** - Solo mining DGB and BTC using [GSS/GSSM by MMFP Solutions](https://www.mmfpsolutions.io/), Start9/DATUM Gateway, custom ASIC monitoring scripts and Discord webhook alerting, which I originally developed for my personal setup over the years and have now shared with fellow crypto hobbyists.
+⛏️ **Crypto Mining Infrastructure** - Solo mining DGB on my own node with [GSS and GSS Miners (formerly GSSM) by MMFP Solutions](https://mmfpsolutions.com/), and mining BTC through my own Bitcoin node and DATUM Gateway on Start9, so I build my own block templates. My ASIC monitoring scripts and Discord webhook alerting were originally developed for my personal setup over the years, and are now shared with fellow crypto hobbyists.
 
 🛠️ **Open Source Tooling** - Everything I build for my own infrastructure gets published so other operators can use it. If it's useful to me, it's probably useful to someone else.
 
@@ -15,7 +15,7 @@ I'm a telecom fiber optic technician (splicer) in Canada <img src="https://githu
 | Repo | What It Is |
 |------|-----------|
 | [digidollar-oracle-tools](https://github.com/BaumerCrypto/digidollar-oracle-tools) | Monitoring scripts, hardening guides, and setup docs for DigiDollar oracle operators. My main project. |
-| [crypto-mining-tools](https://github.com/BaumerCrypto/crypto-mining-tools) | ASIC temperature monitoring with auto-switching for CGMiner ASICs, and Start9/DATUM Gateway health probes. Discord webhook alerting. |
+| [crypto-mining-tools](https://github.com/BaumerCrypto/crypto-mining-tools) | Eight monitoring scripts for home miners: temperature protection with automatic mode switching, low-hashrate alerts, Start9/DATUM Gateway health probes, fleet logging, and nightly summaries. Discord webhook alerting. |
 
 ## What I've Built
 
@@ -26,6 +26,10 @@ I'm a telecom fiber optic technician (splicer) in Canada <img src="https://githu
 - **HOME_ORACLE_HARDENING_GUIDE.md** - Home network security hardening guide (1,395 lines) for Linux, Windows, and macOS. Three tiers from essential to advanced - covers firewall, port forwarding, NTP time sync, router hardening, UPS, VLANs, and WireGuard. Community-requested by Aussie Epic.
 - **Oracle VPS automation** - systemd services for auto-start on reboot (2 daemons, both on v9.26.7), simplified startup scripts (unencrypted oracle wallet, no manual unlock needed), cron-based monitoring with 12-hour health summaries, swap + systemd-oomd OOM protection, and VPS snapshot management for disaster recovery.
 - **Mainnet seed peer** - I own the `dgbmaxi.com` domain with DNS pointed at my oracle VPS; `oracle.dgbmaxi.com:12024` is baked into DigiByte Core's mainnet chain parameters as a seed node (v9.26.2+).
+- **avalon_temp_monitor.sh** - Temperature and health monitor for Canaan Avalon miners. Drops to Eco mode when the chips run hot, shuts the miner down as a last resort, and goes back to Standard once it cools. Also catches dead fans, hashboard faults, and crashes. Optional peak-heat window, manual Eco hold, and overnight-only schedule.
+- **nerd_perf_watch.sh** - Finds NerdQAxe-family miners that are online but hashing below what their own frequency and core count should give, such as after a bad cold boot. One alert when it stays low, one when it recovers.
+- **monitor_btc_stack.sh** - Start9 and DATUM Gateway probe that speaks real stratum to the gateway, so it catches outages a simple port check would miss.
+- **Nightly mining summaries** - Fleet loggers and three daily Discord reports with hashrate, temps, uptime, shares, and best difficulty, plus power cost for the Avalon and live pool stats from GSS.
 
 ## Tech I Work With
 
@@ -34,8 +38,9 @@ I'm a telecom fiber optic technician (splicer) in Canada <img src="https://githu
 - **Community Governance:** Helium Network MCC (Manufacturer Compliance Committee): reviewed and approved IoT hotspot manufacturers for the HNT network.
 - **Infrastructure:** Ubuntu Linux VPSes, systemd services, UFW firewalls, Fail2Ban, SSH hardening, sysctl tuning, systemd-oomd, cgroup resource isolation, DNS/domain management.
 - **Scripting & DevOps:** Bash, PowerShell, cron automation, Discord webhook API integrations, Matrix/Gitter bot API, JSON parsing with jq, systemd service creation, health monitoring with state-machine alerting (anti-flap, cooldown, hysteresis), VPS security hardening, Linux server administration, cross-platform scripting (Linux/Windows/macOS).
-- **Mining Hardware:** Started off with all types of GPU mining hardware in 2017, a variety of ASICs - Antminer S9, S17 Pro & S19, and now as 'Home Mining' has taken off and devices have advanced, I have an assorted collection of Canaan Avalon Series Miners, multiple NerdQAxe++ & NerdQx devices and many more...
-- **Mining Software:** [GSS/GSSM by MMFP Solutions](https://www.mmfpsolutions.io/), Start9 OS, DATUM Gateway, ESP-Miner-NerdQAxePlus, AxeOS, Bitcoin Core & Bitcoin Knots.
+- **Mining Hardware:** Started off with all types of GPU mining hardware in 2017, a variety of ASICs - Antminer S9, S17 Pro & S19, and now as 'Home Mining' has taken off and devices have advanced, I have an assorted collection of Canaan Avalon Series Miners, multiple NerdQAxe++ & NerdQX devices and many more...
+- **Mining Software:** [GSS, GSS Miners and MIM by MMFP Solutions](https://mmfpsolutions.com/), Start9 OS, DATUM Gateway, ESP-Miner-NerdQAxePlus, AxeOS.
+- **Bitcoin Node Software:** I currently run Bitcoin Core. I've also run and supported Bitcoin Knots and tested its features, and I still follow what the project is building and what its community is talking about. I like to understand how the two differ and keep up with both.
 - **Certs:** MCSE, MCP, CompTIA A+, CompTIA Network+
 - **Education:** Post-secondary Systems & Electronics Technology
 
