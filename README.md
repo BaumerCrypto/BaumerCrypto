@@ -16,6 +16,7 @@ I'm a telecom fiber optic technician (splicer) in Canada <img src="https://githu
 |------|-----------|
 | [digidollar-oracle-tools](https://github.com/BaumerCrypto/digidollar-oracle-tools) | Monitoring scripts, hardening guides, and setup docs for DigiDollar oracle operators. My main project. |
 | [crypto-mining-tools](https://github.com/BaumerCrypto/crypto-mining-tools) | Eight monitoring scripts for home miners: temperature protection with automatic mode switching, low-hashrate alerts, Start9/DATUM Gateway health probes, fleet logging, and nightly summaries. Discord webhook alerting. |
+| [crypto-node-tools](https://github.com/BaumerCrypto/crypto-node-tools) | Node monitoring you can adapt to your own masternode, node, or oracle, with a PIVX masternode as the full working example. Discord alerts, a daily health card, and a dead-server alert. |
 
 ## What I've Built
 
@@ -30,6 +31,9 @@ I'm a telecom fiber optic technician (splicer) in Canada <img src="https://githu
 - **nerd_perf_watch.sh** - Finds NerdQAxe-family miners that are online but hashing below what their own frequency and core count should give, such as after a bad cold boot. One alert when it stays low, one when it recovers.
 - **monitor_btc_stack.sh** - Start9 and DATUM Gateway probe that speaks real stratum to the gateway, so it catches outages a simple port check would miss.
 - **Nightly mining summaries** - Fleet loggers and three daily Discord reports with hashrate, temps, uptime, shares, and best difficulty, plus power cost for the Avalon and live pool stats from GSS.
+- **pivx-monitor.sh** (v1.2.0) - Watches a PIVX masternode and checks what the network sees, not just whether the process is running. Discord alerts for a dropped or silent masternode, a stuck chain, and reboots, plus one daily health card. Read-only.
+- **vps-heartbeat.sh** (v1.0.0) - Dead-server alert for any Linux VPS through healthchecks.io. It covers the one failure a script on the server can't report itself.
+- **ADAPT_TO_YOUR_NODE.md** - Guide for fitting these tools to another masternode, node, or oracle: what to check, what each tool can and can't tell you, and how to test alerts without touching your live node.
 
 ## Tech I Work With
 
